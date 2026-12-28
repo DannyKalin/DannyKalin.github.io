@@ -1,0 +1,51 @@
+.product {
+  --ink:oklch(26% .035 270);
+  --paper:oklch(99% .004 240);
+  --muted:oklch(51% .025 250);
+  --line:oklch(90% .012 245);
+  --shade:oklch(20% .06 265 / 22%);
+  --key:oklch(61% .15 151);
+  container-type:size;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  background:linear-gradient(125deg,oklch(92% .05 165),oklch(73% .135 153));
+}
+.product.printful { background:linear-gradient(130deg,oklch(94% .05 87),oklch(79% .127 45)); --key:oklch(56% .19 32) }
+.product.eyeonid { background:linear-gradient(145deg,oklch(94% .035 45),oklch(72% .18 46)); --key:oklch(62% .18 45) }
+.product.bidstack { background:linear-gradient(130deg,oklch(76% .12 265),oklch(44% .17 290)); --key:oklch(59% .22 355) }
+.mock {
+  font-size:min(1.95cqw,3.55cqh);
+  width:40em;
+  padding:1.75em 2em;
+  border-radius:1.15em;
+  box-shadow:0 1.4em 3em var(--shade);
+  color:var(--ink);
+  background:var(--paper);
+  display:grid;
+  gap:1.1em;
+  line-height:1.2;
+}
+.product .mock img.brand { width:10em; height:auto; border:0; border-radius:0; aspect-ratio:auto }
+.printful .mock img.brand { width:12em }
+.bidstack .mock img.brand { width:8em }
+.mock-title,.metrics,.record,.maker,.security { display:flex; align-items:center; justify-content:space-between }
+.mock-title { font-size:1.6em; font-weight:800; letter-spacing:-.035em }
+.mock-title small { font-size:.55em; background:var(--key); color:var(--paper); padding:.65em 1em; border-radius:.4em }
+.metrics { padding:1.1em; border:1px solid var(--line); border-radius:.6em }
+.metrics b { font-size:1.6em }
+.metrics small { display:block; font-size:.56em; color:var(--muted); margin-top:.4em }
+.chart { display:flex; gap:.52em; height:5.6em; align-items:end; background:repeating-linear-gradient(0deg,var(--line) 0 1px, transparent 1px 25%) }
+.chart i { flex:1; background:var(--key); border-radius:.22em .22em 0 0 }
+.desktime .chart i { background:linear-gradient(to top,var(--key) 76%,oklch(82% .11 155) 76%) }
+.bidstack .chart i { background:linear-gradient(var(--key),oklch(54% .2 290)) }
+.maker { background:oklch(94% .012 85); padding:1.5em 2em; border-radius:.6em }
+.shirt { display:grid; place-items:center; width:15em; height:15em; background:linear-gradient(95deg,var(--ink),oklch(33% .04 268),var(--ink)); clip-path:polygon(35% 0,40% 6%,50% 8%,60% 6%,65% 0,83% 6%,100% 30%,82% 42%,76% 34%,78% 100%,22% 100%,24% 34%,18% 42%,0 30%,17% 6%) }
+.shirt b { font-size:1.65em; color:var(--accent); line-height:.86; font-weight:800; transform:translateY(-.8em) rotate(-8deg) }
+.options { display:grid; gap:1em; width:13em; padding:1.5em; border-radius:.55em; background:var(--paper) }
+.options strong,.security strong { font-size:1.4em; display:block; color:var(--ink) }
+.colors { font-size:1.6em; letter-spacing:.12em }
+.security { justify-content:start; gap:1.5em; padding:1.5em; background:oklch(95% .03 58); color:var(--muted); border-radius:.7em }
+.security>b { font-size:2.5em; color:var(--paper); background:var(--key); border-radius:50%; width:2em; line-height:2; text-align:center }
+.record { padding-block:.8em; border-top:1px solid var(--line) }
+.record b { color:var(--muted) }

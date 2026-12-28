@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vine · Design system</title>
+<link rel="stylesheet" href="components.css">
+<link rel="stylesheet" href="preview.css">
+</head>
+<body>
+<header><div class="wrap"><b><i></i>Vine</b>
+<nav><a href="#components">Components</a><a href="#tokens">Tokens</a></nav></div></header>
+<main class="wrap">
+<div id="components">
+<h1>Components</h1>
+<section id="navigation">
+  <div class="label"><h2>Navigation</h2><button class="copy" type="button" aria-label="Copy Navigation HTML">Copy HTML</button></div>
+  <div class="examples"><div class="sample"><a class="v-nav" href="#work">Work</a><small>Default</small></div>
+<div class="sample"><a class="v-nav" href="#work" data-state="hover">Work</a><small>Hover</small></div>
+<div class="sample"><a class="v-nav" href="#work" data-state="focus">Work</a><small>Focus</small></div>
+<div class="sample"><a class="v-nav" href="#work" aria-current="page">Work</a><small>Active</small></div>
+<div class="sample"><a class="v-nav" href="#work" aria-current="page" data-state="hover">Work</a><small>Active hover</small></div>
+<div class="sample"><a class="v-nav" href="#work" aria-current="page" data-state="focus">Work</a><small>Active focus</small></div></div>
+  <template><a class="v-nav" href="#work">Work</a>
+<a class="v-nav" href="#work" aria-current="page">Work</a></template>
+</section>
+<section id="buttons">
+  <div class="label"><h2>Button</h2><button class="copy" type="button" aria-label="Copy Button HTML">Copy HTML</button></div>
+  <div class="examples"><div class="sample"><button class="v-button" type="button">Work</button><small>Default</small></div>
+<div class="sample"><button class="v-button" type="button" data-state="hover">Work</button><small>Hover</small></div>
+<div class="sample"><button class="v-button" type="button" data-state="focus">Work</button><small>Focus</small></div>
+<div class="sample"><button class="v-button" type="button" data-state="pressed">Work</button><small>Pressed</small></div>
+<div class="sample"><button class="v-button" type="button" disabled>Work</button><small>Disabled</small></div></div>
+  <template><button class="v-button" type="button">Work</button>
+<button class="v-button" type="button" disabled>Work</button></template>
+</section>
+<section id="badges">
+  <div class="label"><h2>Badges</h2><button class="copy" type="button" aria-label="Copy Badges HTML">Copy HTML</button></div>
+  <div class="examples"><span class="v-badge" data-tone="red">Stopped</span>
+<span class="v-badge" data-tone="yellow">In progress</span>
+<span class="v-badge" data-tone="green">Live</span></div>
+  <template><span class="v-badge" data-tone="red">Stopped</span>
+<span class="v-badge" data-tone="yellow">In progress</span>
+<span class="v-badge" data-tone="green">Live</span></template>
+</section>
+<section id="work">
+  <div class="label"><h2>Work card</h2><button class="copy" type="button" aria-label="Copy Work card HTML">Copy HTML</button></div>
+  <div class="examples"><a class="v-work" href="#project">
+  <span class="v-work-media">
+    <img src="assets/flowers.webp" alt="">
+  </span>
+  <span class="v-work-meta">
+    <strong class="v-title">DeskTime.com | Senior UX/UI designer</strong>
+    <span class="v-date" data-current>2025 - Present</span>
+  </span>
+</a></div>
+  <template><a class="v-work" href="#project">
+  <span class="v-work-media">
+    <img src="assets/flowers.webp" alt="">
+  </span>
+  <span class="v-work-meta">
+    <strong class="v-title">DeskTime.com | Senior UX/UI designer</strong>
+    <span class="v-date" data-current>2025 - Present</span>
+  </span>
+</a></template>
+</section>
+<section id="lab">
+  <div class="label"><h2>Lab card</h2><button class="copy" type="button" aria-label="Copy Lab card HTML">Copy HTML</button></div>
+  <div class="examples"><a class="v-lab" href="#article">
+  <span class="v-lab-media"><img src="assets/flowers.webp" alt=""></span>
+  <div class="v-lab-body">
+    <span class="v-badge" data-tone="yellow">In progress</span>
+    <div>
+      <h3 class="v-title">Color studies in OKLCH</h3>
+      <p class="v-summary">What happens when you hold hue steady and change lightness? A small experiment with nine shades of green.</p>
+    </div>
+    <span class="v-more">Read more</span>
+  </div>
+</a></div>
+  <template><a class="v-lab" href="#article">
+  <span class="v-lab-media"><img src="assets/flowers.webp" alt=""></span>
+  <div class="v-lab-body">
+    <span class="v-badge" data-tone="yellow">In progress</span>
+    <div>
+      <h3 class="v-title">Color studies in OKLCH</h3>
+      <p class="v-summary">What happens when you hold hue steady and change lightness? A small experiment with nine shades of green.</p>
+    </div>
+    <span class="v-more">Read more</span>
+  </div>
+</a></template>
+</section>
+</div>
+<div id="tokens" hidden><h1>Tokens</h1><input type="search" placeholder="Find a token" aria-label="Find a token"><div id="list"></div></div>
+</main>
+<dialog><button autofocus>Close</button><h2></h2><p></p></dialog>
+<output aria-live="polite"></output>
+<script src="catalog.js"></script>
+<script src="preview.js"></script>
+</body></html>
