@@ -240,13 +240,39 @@ dialog p { margin-block:var(--space-4) }
 }
 @media(max-width:600px) {
   .projects,.labs { grid-template-columns:100% }
-  header,nav { flex-wrap:wrap; gap:var(--space-2) }
-  nav { width:100%; justify-content:space-between }
-  .v-nav,nav .v-button { padding-inline:var(--space-1); margin:0 }
-  nav .v-button { padding-inline:var(--space-3) }
   .timeline { grid-template-columns:100% }
   section { padding-top:var(--space-10) }
   #work,#about { padding-bottom:var(--space-10) }
+}
+
+@media (max-width:780px), (max-width:959px) and (pointer:coarse) {
+  html {
+    --plate-bottom:calc(8px + env(safe-area-inset-bottom, 0px));
+    --plate-clearance:calc(var(--header-height, 60px) + var(--plate-bottom) + 8px);
+    scroll-padding:8px 0 var(--plate-clearance);
+  }
+  header,header.scrolled {
+    inset:auto calc(8px + env(safe-area-inset-right, 0px)) var(--plate-bottom) calc(8px + env(safe-area-inset-left, 0px));
+    padding:8px;
+    background:oklch(15% 0 0 / 84%);
+    box-shadow:inset 0 0 0 1px oklch(100% 0 0 / 16%),0 4px 20px oklch(0% 0 0 / 40%);
+    -webkit-backdrop-filter:blur(18px);
+    backdrop-filter:blur(18px);
+  }
+  header .logo { display:grid; grid-auto-flow:column; place-content:center; min-width:40px; min-height:44px }
+  header nav { flex:1; justify-content:space-evenly; max-width:440px }
+  header .v-nav, header nav .v-button {
+    align-items:center;
+    min-height:44px;
+    min-width:44px;
+    padding:0 clamp(4px,1.8vw,14px);
+    margin:0;
+    font-size:clamp(13px,3.8vw,16px);
+    white-space:nowrap;
+  }
+  header nav .v-button { padding-inline:clamp(8px,3vw,20px) }
+  #about { padding-bottom:var(--plate-clearance) }
+  .hero .portrait-tilt { top:8px }
 }
 
 dialog button:focus-visible { box-shadow:var(--focus-ring) }
