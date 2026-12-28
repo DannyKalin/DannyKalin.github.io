@@ -395,7 +395,8 @@
   // Project gravity onto the screen axes, including landscape rotation.
   const orientation = window.DeviceOrientationEvent;
   if (window.isSecureContext && navigator.maxTouchPoints && orientation) {
-    let allowed = typeof orientation.requestPermission !== 'function';
+    let needsTap = typeof orientation.requestPermission === 'function';
+    let fallbackTimer;
     let neutral = null;
     const enable = document.createElement('button');
     enable.type = 'button';
@@ -406,6 +407,11 @@
 
     function tilt({beta, gamma}) {
       if (reduced.matches || pointer || !Number.isFinite(beta) || !Number.isFinite(gamma)) return;
+      if (needsTap) {
+        needsTap = false;
+        clearTimeout(fallbackTimer);
+        enable.hidden = true;
+      }
       const rad = Math.PI/180;
       const angle = (screen.orientation?.angle ?? window.orientation ?? 0)*rad;
       const x = sin(gamma*rad)*cos(beta*rad);
@@ -422,22 +428,26 @@
     }
     syncTilt = () => {
       const ready = visible && !document.hidden && !reduced.matches;
-      enable.hidden = !ready || allowed;
+      clearTimeout(fallbackTimer);
+      enable.hidden = true;
       neutral = null;
       window.removeEventListener('deviceorientation',tilt);
-      if (ready && allowed) window.addEventListener('deviceorientation',tilt);
+      if (!ready) return;
+      // Some browsers expose requestPermission even when motion data is already available.
+      window.addEventListener('deviceorientation',tilt);
+      if (needsTap) fallbackTimer = setTimeout(() => { enable.hidden = false; }, 750);
     };
     enable.onclick = async () => {
+      enable.disabled = true;
+      let allowed = false;
       try {
         allowed = await orientation.requestPermission() === 'granted';
       } catch {
         allowed = false;
       }
-      if (!allowed) {
-        enable.textContent = 'Tilt unavailable';
-        enable.disabled = true;
-      }
-      syncTilt();
+      if (allowed) needsTap = false;
+      else enable.textContent = 'Tilt unavailable';
+      if (!needsTap) syncTilt();
     };
     reduced.addEventListener('change',syncTilt);
     document.addEventListener('visibilitychange',syncTilt);
