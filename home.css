@@ -79,7 +79,7 @@ nav .v-button { margin-left:var(--space-6) }
 .hero {
   position:relative;
   isolation:isolate;
-  background:radial-gradient(ellipse at 75% 34%, oklch(19% 0.032 176), var(--canvas) 74%);
+  background:var(--canvas);
   min-height:min(calc(900px + var(--header-height, 80px)),100svh);
   display:flex;
   flex-direction:column;
@@ -101,9 +101,12 @@ h1,.stat strong {
   height:100%;
   z-index:-1;
   pointer-events:none;
-  mask-image:radial-gradient(ellipse 66% 45% at 17% 83%, oklch(0% 0 0 / 12%) 25%, oklch(0% 0 0) 100%);
+  mask-image:linear-gradient(to bottom,black 74%,transparent 100%);
 }
 .hero p { line-height:var(--line-height-mega) }
+@media(max-width:959px) {
+  main .hero { padding-top:calc(var(--header-height, 104px) + clamp(290px, 76vw, 410px)) }
+}
 .hero h1 i {
   position:relative;
   font-style:normal;
@@ -247,3 +250,67 @@ dialog p { margin-block:var(--space-4) }
 }
 
 dialog button:focus-visible { box-shadow:var(--focus-ring) }
+
+.hero .portrait-hint {
+  position:absolute;
+  z-index:1;
+  background:transparent;
+  border:0;
+  padding:0;
+  cursor:pointer;
+  color:var(--dk-text-primary,white);
+  font:500 14px/1.314 var(--ui-font);
+  letter-spacing:.003em;
+  white-space:nowrap;
+  text-align:left;
+  transition:opacity .25s ease;
+}
+.portrait-hint svg {
+  position:absolute;
+  left:0;
+  top:100%;
+  overflow:visible;
+  pointer-events:none;
+  color:var(--accent);
+}
+.portrait-hint:disabled { opacity:0 }
+.portrait-hint > span { display:inline-block }
+@media (prefers-reduced-motion:no-preference) {
+  .portrait-hint.revealed circle {
+    transform-box:fill-box;
+    transform-origin:center;
+    animation:hint-dot 360ms ease-out both;
+  }
+  .portrait-hint.revealed path {
+    stroke-dasharray:1;
+    animation:hint-draw 760ms 120ms cubic-bezier(.4,0,.2,1) both;
+  }
+  .portrait-hint.revealed > span {
+    animation:hint-label 480ms 620ms ease-out both;
+  }
+  @keyframes hint-dot { from { opacity:0; transform:scale(.2) } }
+  @keyframes hint-draw { from { stroke-dashoffset:1 } to { stroke-dashoffset:0 } }
+  @keyframes hint-label { from { opacity:0; transform:translateX(6px) } }
+}
+.portrait-hint:hover { color:var(--accent) }
+@media (max-width:959px) {
+  .hero .portrait-hint { font-size:12.5px; line-height:1.338; letter-spacing:.005em }
+  .portrait-hint span span { display:block }
+}
+@media (prefers-reduced-motion:reduce) {
+  .hero .portrait-hint { transition:none }
+}
+.hero .portrait-tilt {
+  position:absolute;
+  top:calc(var(--header-height, 104px) + 8px);
+  right:var(--edge);
+  z-index:2;
+  padding:12px 8px;
+  background:transparent;
+  border:0;
+  color:var(--accent);
+  font:500 14px/1.314 var(--ui-font);
+  letter-spacing:.003em;
+  cursor:pointer;
+}
+.hero .portrait-tilt:disabled { color:var(--dk-text-secondary); cursor:default }
