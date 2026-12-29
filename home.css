@@ -116,7 +116,7 @@ h1,.stat strong {
 .stats { padding-inline:max(0px, calc((100% - 1440px) / 2)) }
 .stats,.labs { grid-template-columns:repeat(4,minmax(0,1fr)) }
 .corner { position:relative; border-inline-start:var(--stroke) }
-.corner:last-child { border-inline-end:var(--stroke) }
+.corner:last-child, .history .evolution { border-inline-end:var(--stroke) }
 .corner::after {
   content:"";
   position:absolute;
